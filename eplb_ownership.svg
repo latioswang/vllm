@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="606" viewBox="0 0 960 606" role="img" aria-label="Before: 11 shared fields, 4 written by both threads. After: one-way messages." font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif"><defs><marker id="a52514e" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5L8 4L0 7.5z" fill="#52514e"/></marker><marker id="a2a78d6" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5L8 4L0 7.5z" fill="#2a78d6"/></marker><marker id="aeb6834" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5L8 4L0 7.5z" fill="#eb6834"/></marker><marker id="a898781" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5L8 4L0 7.5z" fill="#898781"/></marker><pattern id="w" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fcfcfb"/><path d="M0 0V6" stroke="#cfcec8" stroke-width="2"/></pattern></defs><rect width="960" height="606" rx="10" fill="#fcfcfb"/><text x="24.0" y="36.0" font-size="19" fill="#0b0b0b" text-anchor="start" font-weight="650">Before: 11 shared fields, 4 written by both threads. After: one-way messages.</text>
+<text x="24.0" y="58.0" font-size="13" fill="#52514e" text-anchor="start" font-weight="400">What crosses between the main thread and the async EPLB worker. An arrow points from the writer to the reader.</text>
+<text x="24.0" y="92.0" font-size="14" fill="#0b0b0b" text-anchor="start" font-weight="650">before</text>
+<text x="76.0" y="92.0" font-size="12" fill="#898781" text-anchor="start" font-weight="400">main</text>
+<text x="318.0" y="92.0" font-size="12" fill="#52514e" text-anchor="end" font-weight="650">main thread</text>
+<text x="642.0" y="92.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="650">worker thread</text>
+<rect x="24.0" y="104.0" width="912.0" height="289.0" rx="6" fill="#f1f0ec" stroke="none" stroke-width="1.25"/>
+<rect x="330.0" y="104.0" width="300.0" height="289.0" rx="0" fill="#fcfcfb" stroke="#d9d8d3" stroke-width="1.25"/>
+<text x="318.0" y="126.0" font-size="12" fill="#52514e" text-anchor="end" font-weight="400">rearrange sets; step, reset, drain clear</text>
+<text x="642.0" y="126.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="400">reads; clears when it stops</text>
+<text x="480.0" y="119.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">rebalanced</text>
+<path d="M340.0 129.0L620.0 129.0" stroke="#eb6834" stroke-width="1.75" fill="none" marker-end="url(#aeb6834)" marker-start="url(#aeb6834)"/>
+<text x="318.0" y="157.0" font-size="12" fill="#52514e" text-anchor="end" font-weight="400">step reads; step, reset, drain clear</text>
+<text x="642.0" y="157.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="400">writes the layer; clears if stale</text>
+<text x="480.0" y="150.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">pending_result</text>
+<path d="M340.0 160.0L620.0 160.0" stroke="#eb6834" stroke-width="1.75" fill="none" marker-end="url(#aeb6834)" marker-start="url(#aeb6834)"/>
+<text x="318.0" y="188.0" font-size="12" fill="#52514e" text-anchor="end" font-weight="400">step reads; reset clears</text>
+<text x="642.0" y="188.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="400">writes; clears if stale</text>
+<text x="480.0" y="181.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">async_worker_recoverable_error</text>
+<path d="M340.0 191.0L620.0 191.0" stroke="#eb6834" stroke-width="1.75" fill="none" marker-end="url(#aeb6834)" marker-start="url(#aeb6834)"/>
+<text x="318.0" y="219.0" font-size="12" fill="#52514e" text-anchor="end" font-weight="400">overrun warning reads; rearrange resets</text>
+<text x="642.0" y="219.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="400">writes</text>
+<text x="480.0" y="212.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">worker_progress</text>
+<path d="M340.0 222.0L620.0 222.0" stroke="#eb6834" stroke-width="1.75" fill="none" marker-end="url(#aeb6834)" marker-start="url(#aeb6834)"/>
+<text x="318.0" y="250.0" font-size="12" fill="#52514e" text-anchor="end" font-weight="400">rearrange records</text>
+<text x="642.0" y="250.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="400">waits for it, then reads</text>
+<text x="480.0" y="243.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="400" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">rearrange_event, _epoch, _cpu_group</text>
+<path d="M340.0 253.0L620.0 253.0" stroke="#2a78d6" stroke-width="1.75" fill="none" marker-end="url(#a2a78d6)"/>
+<text x="318.0" y="281.0" font-size="12" fill="#52514e" text-anchor="end" font-weight="400">step, drain and FT reset record</text>
+<text x="642.0" y="281.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="400">waits for it, every layer</text>
+<text x="480.0" y="274.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="400" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">consumed_event</text>
+<path d="M340.0 284.0L620.0 284.0" stroke="#2a78d6" stroke-width="1.75" fill="none" marker-end="url(#a2a78d6)"/>
+<text x="318.0" y="312.0" font-size="12" fill="#52514e" text-anchor="end" font-weight="400">FT reset increments</text>
+<text x="642.0" y="312.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="400">compares it, in 10 places</text>
+<text x="480.0" y="305.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="400" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">ft_reset_epoch</text>
+<path d="M340.0 315.0L620.0 315.0" stroke="#2a78d6" stroke-width="1.75" fill="none" marker-end="url(#a2a78d6)"/>
+<text x="318.0" y="343.0" font-size="12" fill="#52514e" text-anchor="end" font-weight="400">stop_async_loop sets</text>
+<text x="642.0" y="343.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="400">checks it, in 10 places</text>
+<text x="480.0" y="336.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="400" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">async_worker_stop</text>
+<path d="M340.0 346.0L620.0 346.0" stroke="#2a78d6" stroke-width="1.75" fill="none" marker-end="url(#a2a78d6)"/>
+<text x="318.0" y="374.0" font-size="12" fill="#52514e" text-anchor="end" font-weight="400">step reads</text>
+<text x="642.0" y="374.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="400">writes</text>
+<text x="480.0" y="367.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="400" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">async_worker_fatal_error</text>
+<path d="M340.0 377.0L620.0 377.0" stroke="#2a78d6" stroke-width="1.75" fill="none" marker-start="url(#a2a78d6)"/>
+<text x="24.0" y="429.0" font-size="14" fill="#0b0b0b" text-anchor="start" font-weight="650">after</text>
+<text x="66.0" y="429.0" font-size="12" fill="#898781" text-anchor="start" font-weight="400">this PR</text>
+<text x="318.0" y="429.0" font-size="12" fill="#52514e" text-anchor="end" font-weight="650">main thread</text>
+<text x="642.0" y="429.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="650">worker thread</text>
+<rect x="24.0" y="441.0" width="912.0" height="103.0" rx="6" fill="#f1f0ec" stroke="none" stroke-width="1.25"/>
+<rect x="330.0" y="441.0" width="300.0" height="103.0" rx="0" fill="#fcfcfb" stroke="#d9d8d3" stroke-width="1.25"/>
+<text x="318.0" y="463.0" font-size="12" fill="#52514e" text-anchor="end" font-weight="400">start, poll submit</text>
+<text x="642.0" y="463.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="400">runs jobs one at a time, in order</text>
+<text x="480.0" y="456.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="400" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">job: transfer or vote</text>
+<path d="M340.0 466.0L620.0 466.0" stroke="#2a78d6" stroke-width="1.75" fill="none" marker-end="url(#a2a78d6)"/>
+<text x="318.0" y="494.0" font-size="12" fill="#52514e" text-anchor="end" font-weight="400">poll, drain, check_apply read</text>
+<text x="642.0" y="494.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="400">sets it once</text>
+<text x="480.0" y="487.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="400" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">Future: result or exception</text>
+<path d="M340.0 497.0L620.0 497.0" stroke="#2a78d6" stroke-width="1.75" fill="none" marker-start="url(#a2a78d6)"/>
+<text x="318.0" y="525.0" font-size="12" fill="#52514e" text-anchor="end" font-weight="400">FT reset, stop_async_loop set</text>
+<text x="642.0" y="525.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="400">checks it before it transfers</text>
+<text x="480.0" y="518.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="400" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">stop flag, new per cycle</text>
+<path d="M340.0 528.0L620.0 528.0" stroke="#2a78d6" stroke-width="1.75" fill="none" marker-end="url(#a2a78d6)"/>
+<text x="24.0" y="572.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="400">Orange: written by both threads, so correctness depends on the order of statements on both.</text>
+<text x="24.0" y="591.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="400">After: a job also gets references to the weights, the buffer and the maps. The main thread changes those only between jobs.</text></svg>
