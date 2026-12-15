@@ -1,7 +1,7 @@
 from lib import *
 # ---------- 1. who touches what
-f = Fig(960, 820, "Before: 11 shared fields, 4 written by both threads. After: 5, none written by both.",
-        "State that both the main thread and the async EPLB worker use. An arrow points from the writer to the reader.")
+f = Fig(960, 820, "Before: 12 shared fields, 5 written by both threads. After: 2, none written by both.",
+        "Global state of async EPLB: fields that live across steps. An arrow points from the writer to the reader.")
 L, A, B, R = 24, 330, 630, 936
 def sides(y, h, tag, sub):
     f.text(L, y - 12, tag, 14, INK, weight=650); f.text(L + (52 if tag == "before" else 42), y - 12, sub, 12, MUTE)
@@ -9,38 +9,38 @@ def sides(y, h, tag, sub):
     f.rect(L, y, R - L, h, PANEL, rx=6); f.rect(A, y, B - A, h, BG, LINE, 0)
 def row(y, l, name, r, d):
     c = ORANGE if d == "both" else BLUE
-    f.text(A - 12, y + 4, l, 12, INK2, "end"); f.text(B + 12, y + 4, r, 12, INK2)
+    f.text(A - 12, y + 4, l, 12, INK2, "end"); f.text(B + 12, y + 4, r, 12, MUTE if d == "main" else INK2)
     f.text((A + B) / 2, y - 3, name, 12, INK, "middle", 600 if d == "both" else 400, True)
-    f.line(A + 10, y + 7, B - 10, y + 7, c, 1.75, d != "left", d != "right")
+    if d == "main":
+        f.line(A + 10, y + 7, A + 90, y + 7, MUTE, 1.75, False, False, dash="4 3")
+    else:
+        f.line(A + 10, y + 7, B - 10, y + 7, c, 1.75, d != "left", d != "right")
 Y = 104; rows = [
  ("rearrange sets; step, reset, drain clear", "rebalanced", "reads; clears when it stops", "both"),
  ("step reads; step, reset, drain clear", "pending_result", "writes the layer; clears if stale", "both"),
  ("step reads; reset clears", "async_worker_recoverable_error", "writes; clears if stale", "both"),
  ("overrun warning reads; rearrange resets", "worker_progress", "writes", "both"),
+ ("rearrange sets", "eplb_stats", "reads; replaces its load window", "both"),
  ("rearrange records", "rearrange_event, _epoch, _cpu_group", "waits for it, then reads", "right"),
- ("step, drain and FT reset record", "consumed_event", "waits for it, every layer", "right"),
+ ("step, drain and FT reset record", "consumed_event", "creates it; waits for it, every layer", "right"),
  ("FT reset increments", "ft_reset_epoch", "compares it, in 10 places", "right"),
  ("stop_async_loop sets", "async_worker_stop", "checks it, in 10 places", "right"),
  ("step reads", "async_worker_fatal_error", "writes", "left")]
-sides(Y, 9 * 31 + 10, "before", "main")
+sides(Y, len(rows) * 31 + 10, "before", "main")
 for i, r in enumerate(rows): row(Y + 18 + 31 * i, *r)
-Y2 = Y + 9 * 31 + 58
-sides(Y2, 66 + 5 * 31 + 10, "after", "this PR")
-# Main-thread-only state of the runner, which the worker never sees.
-f.rect(A - 290, Y2 + 8, 280, 54, SOFT, rx=4)
-f.text(A - 280, Y2 + 25, "AsyncEplbRunner, main thread only", 12, INK, weight=650)
-f.text(A - 280, Y2 + 41, "_state: Idle, Running, Finishing or Failed", 11.5, INK2)
-f.text(A - 280, Y2 + 56, "apply_error", 11.5, INK2)
-f.text((A + B) / 2, Y2 + 39, "not shared", 12, MUTE, "middle")
-for i, r in enumerate([
- ("start(), poll(), shutdown() put", "_jobs (queue, locked)", "takes one job at a time", "right"),
- ("records once, before a transfer job", "main_stream_done, one per job", "waits for it before using the device", "right"),
- ("reset() sets", "_stop, one per cycle", "reads it before planning and in all-reduces", "right"),
- ("poll(), drain(), busy_ranks() read", "Future of a transfer job", "sets it once: result or exception", "left"),
- ("raise_if_failed() reads", "apply_vote, Future of a vote job", "sets it once; the next transfer reads it", "left")]): row(Y2 + 84 + 31 * i, *r)
-f.text(24, Y2 + 66 + 5 * 31 + 10 + 33, "Orange: written by both threads without a lock, so correctness depends on the order of statements on both.", 12.5)
-f.text(24, Y2 + 66 + 5 * 31 + 10 + 52, "Not drawn, the same in both: the worker also uses the weights, buffer, maps, load stats, communicator and policy process.", 12.5)
-f.h = Y2 + 66 + 5 * 31 + 10 + 72
+Y2 = Y + len(rows) * 31 + 58
+after = [
+ ("start() replaces; reset() sets", "_stop, one per cycle", "reads it before planning and in all-reduces", "right"),
+ ("start(), poll(), shutdown() put", "_jobs, a queue with a lock", "takes one job at a time", "right"),
+ ("poll(), reset(), drain() change it", "_state, one of 4 states", "does not use it", "main"),
+ ("a failed apply sets; FT retry reads", "apply_error", "does not use it", "main")]
+sides(Y2, len(after) * 31 + 10, "after", "this PR")
+for i, r in enumerate(after): row(Y2 + 18 + 31 * i, *r)
+yb = Y2 + len(after) * 31 + 10
+f.text(24, yb + 33, "Orange: written by both threads without a lock, so correctness depends on the order of statements on both. Dashed: main thread only.", 12.5)
+f.text(24, yb + 52, "Not global state in this PR: each job gets its inputs as arguments (plan, load stats, event, error) and returns its result through a Future.", 12.5)
+f.text(24, yb + 71, "The same in both and not drawn: the weights, buffer, maps, communicator and policy process, which the main thread changes only between jobs.", 12.5)
+f.h = yb + 90
 f.save("eplb_ownership.svg")
 
 # ---------- 2. each step
