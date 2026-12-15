@@ -52,7 +52,7 @@
 <text x="642.0" y="463.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="400">runs jobs one at a time, in order</text>
 <text x="480.0" y="456.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="400" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">job: transfer or vote</text>
 <path d="M340.0 466.0L620.0 466.0" stroke="#2a78d6" stroke-width="1.75" fill="none" marker-end="url(#a2a78d6)"/>
-<text x="318.0" y="494.0" font-size="12" fill="#52514e" text-anchor="end" font-weight="400">poll, drain, check_apply read</text>
+<text x="318.0" y="494.0" font-size="12" fill="#52514e" text-anchor="end" font-weight="400">poll, drain, raise_if_failed read</text>
 <text x="642.0" y="494.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="400">sets it once</text>
 <text x="480.0" y="487.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="400" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">Future: result or exception</text>
 <path d="M340.0 497.0L620.0 497.0" stroke="#2a78d6" stroke-width="1.75" fill="none" marker-start="url(#a2a78d6)"/>

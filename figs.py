@@ -27,7 +27,7 @@ for i, r in enumerate(rows): row(Y + 18 + 31 * i, *r)
 Y2 = Y + 9 * 31 + 58
 sides(Y2, 3 * 31 + 10, "after", "this PR")
 for i, r in enumerate([("start, poll submit", "job: transfer or vote", "runs jobs one at a time, in order", "right"),
- ("poll, drain, check_apply read", "Future: result or exception", "sets it once", "left"),
+ ("poll, drain, raise_if_failed read", "Future: result or exception", "sets it once", "left"),
  ("FT reset, stop_async_loop set", "stop flag, new per cycle", "checks it before it transfers", "right")]): row(Y2 + 18 + 31 * i, *r)
 f.text(24, 572, "Orange: written by both threads, so correctness depends on the order of statements on both.", 12.5)
 f.text(24, 591, "After: a job also gets references to the weights, the buffer and the maps. The main thread changes those only between jobs.", 12.5)
@@ -40,7 +40,7 @@ CW, X = 440, (24, 496)
 for x, t, s in zip(X, ("before", "after"), ("main, in step()", "this PR, poll()")):
     f.text(x, 92, t, 14, INK, weight=650); f.text(x + (52 if t == "before" else 42), 92, s, 12, MUTE)
 steps = [
- (None, ("Read the vote on the last apply", "check_apply(), also before every forward", "failed", "raise", 1)),
+ (None, ("Read the vote on the last apply", "raise_if_failed(), also before every forward", "failed", "raise", 1)),
  (("Take the next model being rearranged", "rebalanced is set", "none left", "done", 0), ("Take the first layer left", "only in state Running", "none left", "done", 0)),
  (("Pick the error to report", "fatal, else recoverable of this epoch", None, None, 1), ("Read this rank's job", "failed? done?", None, None, 0)),
  (("All-reduce (failed, pending)", "once per model", "failed", "raise", 1), ("All-reduce (failed, busy)", "once", "failed", "raise", 0)),
