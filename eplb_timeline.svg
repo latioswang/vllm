@@ -4,53 +4,53 @@
 <text x="24.0" y="140.0" font-size="11" fill="#898781" text-anchor="start" font-weight="400">main</text>
 <text x="24.0" y="164.0" font-size="14" fill="#0b0b0b" text-anchor="start" font-weight="650">after</text>
 <text x="24.0" y="178.0" font-size="11" fill="#898781" text-anchor="start" font-weight="400">this PR</text>
-<rect x="112.00" y="112" width="74.72" height="30" fill="#9ec5f4" rx="3"/>
-<text x="149.4" y="132.0" font-size="13" fill="#0b0b0b" text-anchor="middle" font-weight="400">plan</text>
-<rect x="188.72" y="112" width="2.79" height="30" fill="#2a78d6" />
-<rect x="191.51" y="112" width="301.38" height="30" fill="#cde2fb" rx="3"/>
-<text x="342.2" y="132.0" font-size="13" fill="#0b0b0b" text-anchor="middle" font-weight="400">transfer layer 0</text>
-<rect x="494.89" y="112" width="54.49" height="30" fill="url(#w)" rx="3"/>
-<text x="522.1" y="132.0" font-size="13" fill="#52514e" text-anchor="middle" font-weight="400">wait</text>
-<rect x="551.38" y="112" width="2.79" height="30" fill="#2a78d6" />
-<rect x="554.17" y="112" width="301.38" height="30" fill="#cde2fb" rx="3"/>
-<text x="704.9" y="132.0" font-size="13" fill="#0b0b0b" text-anchor="middle" font-weight="400">transfer layer 1</text>
-<rect x="857.56" y="112" width="54.49" height="30" fill="url(#w)" rx="3"/>
-<text x="884.8" y="132.0" font-size="13" fill="#52514e" text-anchor="middle" font-weight="400">wait</text>
-<rect x="112.00" y="150" width="74.72" height="30" fill="#9ec5f4" rx="3"/>
-<text x="149.4" y="170.0" font-size="13" fill="#0b0b0b" text-anchor="middle" font-weight="400">plan</text>
-<rect x="188.72" y="150" width="2.79" height="30" fill="#2a78d6" />
-<rect x="191.51" y="150" width="301.38" height="30" fill="#cde2fb" rx="3"/>
-<text x="342.2" y="170.0" font-size="13" fill="#0b0b0b" text-anchor="middle" font-weight="400">transfer layer 0</text>
-<rect x="494.89" y="150" width="54.49" height="30" fill="url(#w)" rx="3"/>
-<text x="522.1" y="170.0" font-size="13" fill="#52514e" text-anchor="middle" font-weight="400">wait</text>
-<rect x="551.38" y="150" width="2.79" height="30" fill="#eb6834" />
-<rect x="554.17" y="150" width="2.79" height="30" fill="#2a78d6" />
-<rect x="556.96" y="150" width="301.38" height="30" fill="#cde2fb" rx="3"/>
-<text x="707.7" y="170.0" font-size="13" fill="#0b0b0b" text-anchor="middle" font-weight="400">transfer layer 1</text>
-<rect x="860.35" y="150" width="54.49" height="30" fill="url(#w)" rx="3"/>
-<text x="887.6" y="170.0" font-size="13" fill="#52514e" text-anchor="middle" font-weight="400">wait</text>
-<rect x="916.84" y="150" width="2.79" height="30" fill="#eb6834" />
-<text x="551.4" y="94.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="400">main thread applies layer 0</text>
-<path d="M547.4 100h8l-4 7z" fill="#52514e"/>
-<text x="914.1" y="94.0" font-size="12" fill="#52514e" text-anchor="end" font-weight="400">main thread applies layer 1</text>
-<path d="M910.1 100h8l-4 7z" fill="#52514e"/>
+<rect x="112.00" y="112" width="76.05" height="30" fill="#9ec5f4" rx="3"/>
+<text x="150.0" y="132.0" font-size="13" fill="#0b0b0b" text-anchor="middle" font-weight="400">plan</text>
+<rect x="190.05" y="112" width="2.84" height="30" fill="#2a78d6" />
+<rect x="192.89" y="112" width="299.57" height="30" fill="#cde2fb" rx="3"/>
+<text x="342.7" y="132.0" font-size="13" fill="#0b0b0b" text-anchor="middle" font-weight="400">transfer layer 0</text>
+<rect x="494.46" y="112" width="55.47" height="30" fill="url(#w)" rx="3"/>
+<text x="522.2" y="132.0" font-size="13" fill="#52514e" text-anchor="middle" font-weight="400">wait</text>
+<rect x="551.93" y="112" width="2.84" height="30" fill="#2a78d6" />
+<rect x="554.77" y="112" width="299.57" height="30" fill="#cde2fb" rx="3"/>
+<text x="704.6" y="132.0" font-size="13" fill="#0b0b0b" text-anchor="middle" font-weight="400">transfer layer 1</text>
+<rect x="856.33" y="112" width="55.47" height="30" fill="url(#w)" rx="3"/>
+<text x="884.1" y="132.0" font-size="13" fill="#52514e" text-anchor="middle" font-weight="400">wait</text>
+<rect x="112.00" y="150" width="76.05" height="30" fill="#9ec5f4" rx="3"/>
+<text x="150.0" y="170.0" font-size="13" fill="#0b0b0b" text-anchor="middle" font-weight="400">plan</text>
+<rect x="190.05" y="150" width="2.84" height="30" fill="#2a78d6" />
+<rect x="192.89" y="150" width="299.57" height="30" fill="#cde2fb" rx="3"/>
+<text x="342.7" y="170.0" font-size="13" fill="#0b0b0b" text-anchor="middle" font-weight="400">transfer layer 0</text>
+<rect x="494.46" y="150" width="55.47" height="30" fill="url(#w)" rx="3"/>
+<text x="522.2" y="170.0" font-size="13" fill="#52514e" text-anchor="middle" font-weight="400">wait</text>
+<rect x="551.93" y="150" width="2.84" height="30" fill="#eb6834" />
+<rect x="554.77" y="150" width="2.84" height="30" fill="#2a78d6" />
+<rect x="557.61" y="150" width="299.57" height="30" fill="#cde2fb" rx="3"/>
+<text x="707.4" y="170.0" font-size="13" fill="#0b0b0b" text-anchor="middle" font-weight="400">transfer layer 1</text>
+<rect x="859.17" y="150" width="55.47" height="30" fill="url(#w)" rx="3"/>
+<text x="886.9" y="170.0" font-size="13" fill="#52514e" text-anchor="middle" font-weight="400">wait</text>
+<rect x="916.65" y="150" width="2.84" height="30" fill="#eb6834" />
+<text x="551.9" y="94.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="400">main thread applies layer 0</text>
+<path d="M547.9 100h8l-4 7z" fill="#52514e"/>
+<text x="913.8" y="94.0" font-size="12" fill="#52514e" text-anchor="end" font-weight="400">main thread applies layer 1</text>
+<path d="M909.8 100h8l-4 7z" fill="#52514e"/>
 <path d="M112.0 188v4" stroke="#898781"/>
 <text x="112.0" y="206.0" font-size="11" fill="#898781" text-anchor="middle" font-weight="400">0</text>
-<path d="M251.5 188v4" stroke="#898781"/>
-<text x="251.5" y="206.0" font-size="11" fill="#898781" text-anchor="middle" font-weight="400">20</text>
-<path d="M391.0 188v4" stroke="#898781"/>
-<text x="391.0" y="206.0" font-size="11" fill="#898781" text-anchor="middle" font-weight="400">40</text>
-<path d="M530.5 188v4" stroke="#898781"/>
-<text x="530.5" y="206.0" font-size="11" fill="#898781" text-anchor="middle" font-weight="400">60</text>
-<path d="M669.9 188v4" stroke="#898781"/>
-<text x="669.9" y="206.0" font-size="11" fill="#898781" text-anchor="middle" font-weight="400">80</text>
-<path d="M809.4 188v4" stroke="#898781"/>
-<text x="809.4" y="206.0" font-size="11" fill="#898781" text-anchor="middle" font-weight="400">100 ms</text>
-<path d="M547.2 214L100 264H940L568.1 214z" fill="#f1f0ec"/>
+<path d="M253.9 188v4" stroke="#898781"/>
+<text x="253.9" y="206.0" font-size="11" fill="#898781" text-anchor="middle" font-weight="400">20</text>
+<path d="M395.8 188v4" stroke="#898781"/>
+<text x="395.8" y="206.0" font-size="11" fill="#898781" text-anchor="middle" font-weight="400">40</text>
+<path d="M537.7 188v4" stroke="#898781"/>
+<text x="537.7" y="206.0" font-size="11" fill="#898781" text-anchor="middle" font-weight="400">60</text>
+<path d="M679.7 188v4" stroke="#898781"/>
+<text x="679.7" y="206.0" font-size="11" fill="#898781" text-anchor="middle" font-weight="400">80</text>
+<path d="M821.6 188v4" stroke="#898781"/>
+<text x="821.6" y="206.0" font-size="11" fill="#898781" text-anchor="middle" font-weight="400">100 ms</text>
+<path d="M547.7 214L100 264H940L569.0 214z" fill="#f1f0ec"/>
 <rect x="100.00" y="264" width="840.00" height="138" fill="#f1f0ec" />
-<path d="M547.2 186V214M568.1 186V214" stroke="#898781"/>
-<rect x="546.2" y="109" width="22.9" height="77" fill="none" stroke="#0b0b0b" stroke-width="1.25" rx="3"/>
-<text x="112.0" y="286.0" font-size="13" fill="#0b0b0b" text-anchor="start" font-weight="650">The hand-off between two layers, 39x larger</text>
+<path d="M547.7 186V214M569.0 186V214" stroke="#898781"/>
+<rect x="546.7" y="109" width="23.3" height="77" fill="none" stroke="#0b0b0b" stroke-width="1.25" rx="3"/>
+<text x="112.0" y="286.0" font-size="13" fill="#0b0b0b" text-anchor="start" font-weight="650">The hand-off between two layers, 38x larger</text>
 <text x="24.0" y="323.0" font-size="14" fill="#0b0b0b" text-anchor="start" font-weight="650">before</text>
 <text x="24.0" y="369.0" font-size="14" fill="#0b0b0b" text-anchor="start" font-weight="650">after</text>
 <rect x="112.00" y="300" width="161.20" height="36" fill="url(#w)" rx="3"/>
@@ -71,5 +71,5 @@
 <text x="324.6" y="438.0" font-size="13" fill="#0b0b0b" text-anchor="start" font-weight="400">New: the workers check that every rank applied the layer, so all ranks stop together if one failed.</text>
 <path d="M24 458H940" stroke="#d9d8d3"/>
 <text x="24.0" y="482.0" font-size="13" fill="#52514e" text-anchor="start" font-weight="400">Measured full cycle, 48 layers, median of 11:</text>
-<text x="296.0" y="482.0" font-size="13" fill="#0b0b0b" text-anchor="start" font-weight="650">before 2.52 s, after 2.46 s</text>
+<text x="296.0" y="482.0" font-size="13" fill="#0b0b0b" text-anchor="start" font-weight="650">before 2.46 s, after 2.51 s</text>
 <text x="24.0" y="504.0" font-size="12" fill="#898781" text-anchor="start" font-weight="400">Phase lengths are derived from the cycle on main; plan, sync and vote were timed separately on a laptop.</text></svg>

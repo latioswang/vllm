@@ -3,7 +3,7 @@ W, H = 960, 524
 X0, X1 = 112, 928
 INK, INK2, MUTE, LINE = "#0b0b0b", "#52514e", "#898781", "#d9d8d3"
 PLAN, MOVE, SYNC, VOTE = "#9ec5f4", "#cde2fb", "#2a78d6", "#eb6834"
-T_END, Z0, Z1 = 117.0, 62.4, 65.4
+T_END, Z0, Z1 = 115.0, 61.4, 64.4
 def top(t): return X0 + (X1 - X0) * t / T_END
 def zoom(t): return X0 + (X1 - X0) * (t - Z0) / (Z1 - Z0)
 def lane(vote):
@@ -13,7 +13,7 @@ def lane(vote):
         out.append((k, t, t + d, n)); t += d
     add("plan", 11, "plan")
     for l in (0, 1):
-        add("sync", .4, "sync"); add("move", 43.5, f"transfer layer {l}"); add("wait", 8.1, "wait")
+        add("sync", .4, "sync"); add("move", 42.5, f"transfer layer {l}"); add("wait", 8.1, "wait")
         if vote: add("vote", .4, "vote")
     return out
 o = []
@@ -41,7 +41,7 @@ Y1, Y2, HB = 112, 150, 30
 for y, a, b in ((Y1, "before", "main"), (Y2, "after", "this PR")):
     text(24, y + 14, a, 14, INK, weight=650); text(24, y + 28, b, 11, MUTE)
 draw(before, top, Y1, HB, 0, T_END, False); draw(after, top, Y2, HB, 0, T_END, False)
-for t, l in ((63.0, 0), (115.0, 1)):
+for t, l in ((62.0, 0), (113.0, 1)):
     x = top(t)
     text(x, Y1 - 18, f"main thread applies layer {l}", 12, INK2, "end" if l else "middle")
     o.append(f'<path d="M{x-4:.1f} {Y1-12}h8l-4 7z" fill="{INK2}"/>')
@@ -61,12 +61,12 @@ ZY1, ZY2 = ZT + 36, ZT + 82
 for y, a in ((ZY1, "before"), (ZY2, "after")): text(24, y + 23, a, 14, INK, weight=650)
 draw(before, zoom, ZY1, 36, Z0, Z1, True); draw(after, zoom, ZY2, 36, Z0, Z1, True)
 # what the vote is
-vx = zoom(63.2)
+vx = zoom(62.2)
 o.append(f'<path d="M{vx:.1f} {ZY2+38}V{ZB+20}" stroke="{VOTE}" stroke-width="1.5"/>')
 text(vx - 5, ZB + 36, "New: the workers check that every rank applied the layer, so all ranks stop together if one failed.", 13, INK)
 o.append(f'<path d="M24 {ZB+56}H{X1+12}" stroke="{LINE}"/>')
 text(24, ZB + 80, "Measured full cycle, 48 layers, median of 11:", 13)
-text(296, ZB + 80, "before 2.52 s, after 2.46 s", 13, INK, weight=650)
+text(296, ZB + 80, "before 2.46 s, after 2.51 s", 13, INK, weight=650)
 text(24, ZB + 102, "Phase lengths are derived from the cycle on main; plan, sync and vote were timed separately on a laptop.", 12, MUTE)
 open("eplb_timeline.svg", "w").write(
  f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Timeline of the async EPLB worker before and after, to scale. After each apply there is one extra 0.4 ms vote." font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">'
