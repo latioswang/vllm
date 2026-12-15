@@ -1,7 +1,7 @@
 from lib import *
 # ---------- 1. who touches what
-f = Fig(960, 606, "Before: 11 shared fields, 4 written by both threads. After: one-way messages.",
-        "What crosses between the main thread and the async EPLB worker. An arrow points from the writer to the reader.")
+f = Fig(960, 820, "Before: 11 shared fields, 4 written by both threads. After: 5, none written by both.",
+        "State that both the main thread and the async EPLB worker use. An arrow points from the writer to the reader.")
 L, A, B, R = 24, 330, 630, 936
 def sides(y, h, tag, sub):
     f.text(L, y - 12, tag, 14, INK, weight=650); f.text(L + (52 if tag == "before" else 42), y - 12, sub, 12, MUTE)
@@ -25,12 +25,22 @@ Y = 104; rows = [
 sides(Y, 9 * 31 + 10, "before", "main")
 for i, r in enumerate(rows): row(Y + 18 + 31 * i, *r)
 Y2 = Y + 9 * 31 + 58
-sides(Y2, 3 * 31 + 10, "after", "this PR")
-for i, r in enumerate([("start, poll submit", "job: transfer or vote", "runs jobs one at a time, in order", "right"),
- ("poll, drain, raise_if_failed read", "Future: result or exception", "sets it once", "left"),
- ("FT reset, stop_async_loop set", "stop flag, new per cycle", "checks it before it transfers", "right")]): row(Y2 + 18 + 31 * i, *r)
-f.text(24, 572, "Orange: written by both threads, so correctness depends on the order of statements on both.", 12.5)
-f.text(24, 591, "After: a job also gets references to the weights, the buffer and the maps. The main thread changes those only between jobs.", 12.5)
+sides(Y2, 66 + 5 * 31 + 10, "after", "this PR")
+# Main-thread-only state of the runner, which the worker never sees.
+f.rect(A - 290, Y2 + 8, 280, 54, SOFT, rx=4)
+f.text(A - 280, Y2 + 25, "AsyncEplbRunner, main thread only", 12, INK, weight=650)
+f.text(A - 280, Y2 + 41, "_state: Idle, Running, Finishing or Failed", 11.5, INK2)
+f.text(A - 280, Y2 + 56, "apply_error", 11.5, INK2)
+f.text((A + B) / 2, Y2 + 39, "not shared", 12, MUTE, "middle")
+for i, r in enumerate([
+ ("start(), poll(), shutdown() put", "_jobs (queue, locked)", "takes one job at a time", "right"),
+ ("records once, before a transfer job", "main_stream_done, one per job", "waits for it before using the device", "right"),
+ ("reset() sets", "_stop, one per cycle", "reads it before planning and in all-reduces", "right"),
+ ("poll(), drain(), busy_ranks() read", "Future of a transfer job", "sets it once: result or exception", "left"),
+ ("raise_if_failed() reads", "apply_vote, Future of a vote job", "sets it once; the next transfer reads it", "left")]): row(Y2 + 84 + 31 * i, *r)
+f.text(24, Y2 + 66 + 5 * 31 + 10 + 33, "Orange: written by both threads without a lock, so correctness depends on the order of statements on both.", 12.5)
+f.text(24, Y2 + 66 + 5 * 31 + 10 + 52, "Not drawn, the same in both: the worker also uses the weights, buffer, maps, load stats, communicator and policy process.", 12.5)
+f.h = Y2 + 66 + 5 * 31 + 10 + 72
 f.save("eplb_ownership.svg")
 
 # ---------- 2. each step

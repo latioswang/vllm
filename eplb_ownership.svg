@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="606" viewBox="0 0 960 606" role="img" aria-label="Before: 11 shared fields, 4 written by both threads. After: one-way messages." font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif"><defs><marker id="a52514e" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5L8 4L0 7.5z" fill="#52514e"/></marker><marker id="a2a78d6" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5L8 4L0 7.5z" fill="#2a78d6"/></marker><marker id="aeb6834" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5L8 4L0 7.5z" fill="#eb6834"/></marker><marker id="a898781" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5L8 4L0 7.5z" fill="#898781"/></marker><pattern id="w" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fcfcfb"/><path d="M0 0V6" stroke="#cfcec8" stroke-width="2"/></pattern></defs><rect width="960" height="606" rx="10" fill="#fcfcfb"/><text x="24.0" y="36.0" font-size="19" fill="#0b0b0b" text-anchor="start" font-weight="650">Before: 11 shared fields, 4 written by both threads. After: one-way messages.</text>
-<text x="24.0" y="58.0" font-size="13" fill="#52514e" text-anchor="start" font-weight="400">What crosses between the main thread and the async EPLB worker. An arrow points from the writer to the reader.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="744" viewBox="0 0 960 744" role="img" aria-label="Before: 11 shared fields, 4 written by both threads. After: 5, none written by both." font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif"><defs><marker id="a52514e" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5L8 4L0 7.5z" fill="#52514e"/></marker><marker id="a2a78d6" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5L8 4L0 7.5z" fill="#2a78d6"/></marker><marker id="aeb6834" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5L8 4L0 7.5z" fill="#eb6834"/></marker><marker id="a898781" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.5L8 4L0 7.5z" fill="#898781"/></marker><pattern id="w" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fcfcfb"/><path d="M0 0V6" stroke="#cfcec8" stroke-width="2"/></pattern></defs><rect width="960" height="744" rx="10" fill="#fcfcfb"/><text x="24.0" y="36.0" font-size="19" fill="#0b0b0b" text-anchor="start" font-weight="650">Before: 11 shared fields, 4 written by both threads. After: 5, none written by both.</text>
+<text x="24.0" y="58.0" font-size="13" fill="#52514e" text-anchor="start" font-weight="400">State that both the main thread and the async EPLB worker use. An arrow points from the writer to the reader.</text>
 <text x="24.0" y="92.0" font-size="14" fill="#0b0b0b" text-anchor="start" font-weight="650">before</text>
 <text x="76.0" y="92.0" font-size="12" fill="#898781" text-anchor="start" font-weight="400">main</text>
 <text x="318.0" y="92.0" font-size="12" fill="#52514e" text-anchor="end" font-weight="650">main thread</text>
@@ -46,19 +46,32 @@
 <text x="66.0" y="429.0" font-size="12" fill="#898781" text-anchor="start" font-weight="400">this PR</text>
 <text x="318.0" y="429.0" font-size="12" fill="#52514e" text-anchor="end" font-weight="650">main thread</text>
 <text x="642.0" y="429.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="650">worker thread</text>
-<rect x="24.0" y="441.0" width="912.0" height="103.0" rx="6" fill="#f1f0ec" stroke="none" stroke-width="1.25"/>
-<rect x="330.0" y="441.0" width="300.0" height="103.0" rx="0" fill="#fcfcfb" stroke="#d9d8d3" stroke-width="1.25"/>
-<text x="318.0" y="463.0" font-size="12" fill="#52514e" text-anchor="end" font-weight="400">start, poll submit</text>
-<text x="642.0" y="463.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="400">runs jobs one at a time, in order</text>
-<text x="480.0" y="456.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="400" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">job: transfer or vote</text>
-<path d="M340.0 466.0L620.0 466.0" stroke="#2a78d6" stroke-width="1.75" fill="none" marker-end="url(#a2a78d6)"/>
-<text x="318.0" y="494.0" font-size="12" fill="#52514e" text-anchor="end" font-weight="400">poll, drain, raise_if_failed read</text>
-<text x="642.0" y="494.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="400">sets it once</text>
-<text x="480.0" y="487.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="400" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">Future: result or exception</text>
-<path d="M340.0 497.0L620.0 497.0" stroke="#2a78d6" stroke-width="1.75" fill="none" marker-start="url(#a2a78d6)"/>
-<text x="318.0" y="525.0" font-size="12" fill="#52514e" text-anchor="end" font-weight="400">FT reset, stop_async_loop set</text>
-<text x="642.0" y="525.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="400">checks it before it transfers</text>
-<text x="480.0" y="518.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="400" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">stop flag, new per cycle</text>
-<path d="M340.0 528.0L620.0 528.0" stroke="#2a78d6" stroke-width="1.75" fill="none" marker-end="url(#a2a78d6)"/>
-<text x="24.0" y="572.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="400">Orange: written by both threads, so correctness depends on the order of statements on both.</text>
-<text x="24.0" y="591.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="400">After: a job also gets references to the weights, the buffer and the maps. The main thread changes those only between jobs.</text></svg>
+<rect x="24.0" y="441.0" width="912.0" height="231.0" rx="6" fill="#f1f0ec" stroke="none" stroke-width="1.25"/>
+<rect x="330.0" y="441.0" width="300.0" height="231.0" rx="0" fill="#fcfcfb" stroke="#d9d8d3" stroke-width="1.25"/>
+<rect x="40.0" y="449.0" width="280.0" height="54.0" rx="4" fill="#cde2fb" stroke="none" stroke-width="1.25"/>
+<text x="50.0" y="466.0" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="650">AsyncEplbRunner, main thread only</text>
+<text x="50.0" y="482.0" font-size="11.5" fill="#52514e" text-anchor="start" font-weight="400">_state: Idle, Running, Finishing or Failed</text>
+<text x="50.0" y="497.0" font-size="11.5" fill="#52514e" text-anchor="start" font-weight="400">apply_error</text>
+<text x="480.0" y="480.0" font-size="12" fill="#898781" text-anchor="middle" font-weight="400">not shared</text>
+<text x="318.0" y="529.0" font-size="12" fill="#52514e" text-anchor="end" font-weight="400">start(), poll(), shutdown() put</text>
+<text x="642.0" y="529.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="400">takes one job at a time</text>
+<text x="480.0" y="522.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="400" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">_jobs (queue, locked)</text>
+<path d="M340.0 532.0L620.0 532.0" stroke="#2a78d6" stroke-width="1.75" fill="none" marker-end="url(#a2a78d6)"/>
+<text x="318.0" y="560.0" font-size="12" fill="#52514e" text-anchor="end" font-weight="400">records once, before a transfer job</text>
+<text x="642.0" y="560.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="400">waits for it before using the device</text>
+<text x="480.0" y="553.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="400" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">main_stream_done, one per job</text>
+<path d="M340.0 563.0L620.0 563.0" stroke="#2a78d6" stroke-width="1.75" fill="none" marker-end="url(#a2a78d6)"/>
+<text x="318.0" y="591.0" font-size="12" fill="#52514e" text-anchor="end" font-weight="400">reset() sets</text>
+<text x="642.0" y="591.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="400">reads it before planning and in all-reduces</text>
+<text x="480.0" y="584.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="400" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">_stop, one per cycle</text>
+<path d="M340.0 594.0L620.0 594.0" stroke="#2a78d6" stroke-width="1.75" fill="none" marker-end="url(#a2a78d6)"/>
+<text x="318.0" y="622.0" font-size="12" fill="#52514e" text-anchor="end" font-weight="400">poll(), drain(), busy_ranks() read</text>
+<text x="642.0" y="622.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="400">sets it once: result or exception</text>
+<text x="480.0" y="615.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="400" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">Future of a transfer job</text>
+<path d="M340.0 625.0L620.0 625.0" stroke="#2a78d6" stroke-width="1.75" fill="none" marker-start="url(#a2a78d6)"/>
+<text x="318.0" y="653.0" font-size="12" fill="#52514e" text-anchor="end" font-weight="400">raise_if_failed() reads</text>
+<text x="642.0" y="653.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="400">sets it once; the next transfer reads it</text>
+<text x="480.0" y="646.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="400" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">apply_vote, Future of a vote job</text>
+<path d="M340.0 656.0L620.0 656.0" stroke="#2a78d6" stroke-width="1.75" fill="none" marker-start="url(#a2a78d6)"/>
+<text x="24.0" y="705.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="400">Orange: written by both threads without a lock, so correctness depends on the order of statements on both.</text>
+<text x="24.0" y="724.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="400">Not drawn, the same in both: the worker also uses the weights, buffer, maps, load stats, communicator and policy process.</text></svg>
