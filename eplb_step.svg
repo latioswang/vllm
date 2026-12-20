@@ -8,6 +8,7 @@
 <path d="M48.0 260.0L48.0 273.0" stroke="#52514e" stroke-width="1.5" fill="none" marker-end="url(#a52514e)"/>
 <path d="M48.0 316.0L48.0 329.0" stroke="#52514e" stroke-width="1.5" fill="none" marker-end="url(#a52514e)"/>
 <path d="M48.0 372.0L48.0 385.0" stroke="#52514e" stroke-width="1.5" fill="none" marker-end="url(#a52514e)"/>
+<text x="56.0" y="382.0" font-size="11" fill="#52514e" text-anchor="start" font-weight="400">yes</text>
 <path d="M48.0 428.0L48.0 441.0" stroke="#52514e" stroke-width="1.5" fill="none" marker-end="url(#a52514e)"/>
 <path d="M48.0 484.0L48.0 497.0" stroke="#52514e" stroke-width="1.5" fill="none" marker-end="url(#a52514e)"/>
 <rect x="24.0" y="162.0" width="290.0" height="42.0" rx="4" fill="#cde2fb" stroke="none" stroke-width="1.25"/>
@@ -30,7 +31,7 @@
 <rect x="24.0" y="330.0" width="290.0" height="42.0" rx="4" fill="#cde2fb" stroke="none" stroke-width="1.25"/>
 <text x="36.0" y="356.0" font-size="13" fill="#0b0b0b" text-anchor="start" font-weight="600">Every rank has the layer?</text>
 <path d="M314.0 351.0L376.0 351.0" stroke="#898781" stroke-width="1.5" fill="none" marker-end="url(#a898781)"/>
-<text x="345.0" y="345.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="400">no</text>
+<text x="345.0" y="345.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="400">not yet</text>
 <rect x="378.0" y="339.0" width="86.0" height="24.0" rx="12" fill="#fcfcfb" stroke="#d9d8d3" stroke-width="1.25"/>
 <text x="421.0" y="355.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="400">next model</text>
 <rect x="24.0" y="386.0" width="290.0" height="42.0" rx="4" fill="#cde2fb" stroke="none" stroke-width="1.25"/>
@@ -46,6 +47,7 @@
 <path d="M520.0 260.0L520.0 273.0" stroke="#52514e" stroke-width="1.5" fill="none" marker-end="url(#a52514e)"/>
 <path d="M520.0 316.0L520.0 329.0" stroke="#52514e" stroke-width="1.5" fill="none" marker-end="url(#a52514e)"/>
 <path d="M520.0 372.0L520.0 385.0" stroke="#52514e" stroke-width="1.5" fill="none" marker-end="url(#a52514e)"/>
+<text x="528.0" y="382.0" font-size="11" fill="#52514e" text-anchor="start" font-weight="400">yes</text>
 <path d="M520.0 428.0L520.0 441.0" stroke="#52514e" stroke-width="1.5" fill="none" marker-end="url(#a52514e)"/>
 <rect x="496.0" y="106.0" width="290.0" height="42.0" rx="4" fill="#fbdccd" stroke="none" stroke-width="1.25"/>
 <text x="508.0" y="124.0" font-size="13" fill="#0b0b0b" text-anchor="start" font-weight="600">Read the vote on the last apply</text>
@@ -55,8 +57,8 @@
 <rect x="850.0" y="115.0" width="86.0" height="24.0" rx="12" fill="#fcfcfb" stroke="#eb6834" stroke-width="1.25"/>
 <text x="893.0" y="131.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="400">raise</text>
 <rect x="496.0" y="162.0" width="290.0" height="42.0" rx="4" fill="#cde2fb" stroke="none" stroke-width="1.25"/>
-<text x="508.0" y="180.0" font-size="13" fill="#0b0b0b" text-anchor="start" font-weight="600">Take the first layer left</text>
-<text x="508.0" y="196.0" font-size="11.5" fill="#52514e" text-anchor="start" font-weight="400">only in state Running</text>
+<text x="508.0" y="180.0" font-size="13" fill="#0b0b0b" text-anchor="start" font-weight="600">Take the first pending layer</text>
+<text x="508.0" y="196.0" font-size="11.5" fill="#52514e" text-anchor="start" font-weight="400">only in ActiveRebalanceState</text>
 <path d="M786.0 183.0L848.0 183.0" stroke="#898781" stroke-width="1.5" fill="none" marker-end="url(#a898781)"/>
 <text x="817.0" y="177.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="400">none left</text>
 <rect x="850.0" y="171.0" width="86.0" height="24.0" rx="12" fill="#fcfcfb" stroke="#d9d8d3" stroke-width="1.25"/>
@@ -66,7 +68,7 @@
 <text x="508.0" y="252.0" font-size="11.5" fill="#52514e" text-anchor="start" font-weight="400">failed? done?</text>
 <rect x="496.0" y="274.0" width="290.0" height="42.0" rx="4" fill="#cde2fb" stroke="none" stroke-width="1.25"/>
 <text x="508.0" y="292.0" font-size="13" fill="#0b0b0b" text-anchor="start" font-weight="600">All-reduce (failed, busy)</text>
-<text x="508.0" y="308.0" font-size="11.5" fill="#52514e" text-anchor="start" font-weight="400">once</text>
+<text x="508.0" y="308.0" font-size="11.5" fill="#52514e" text-anchor="start" font-weight="400">once, twice if a job failed</text>
 <path d="M786.0 295.0L848.0 295.0" stroke="#898781" stroke-width="1.5" fill="none" marker-end="url(#a898781)"/>
 <text x="817.0" y="289.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="400">failed</text>
 <rect x="850.0" y="283.0" width="86.0" height="24.0" rx="12" fill="#fcfcfb" stroke="#eb6834" stroke-width="1.25"/>
@@ -74,13 +76,13 @@
 <rect x="496.0" y="330.0" width="290.0" height="42.0" rx="4" fill="#cde2fb" stroke="none" stroke-width="1.25"/>
 <text x="508.0" y="356.0" font-size="13" fill="#0b0b0b" text-anchor="start" font-weight="600">Every rank finished the job?</text>
 <path d="M786.0 351.0L848.0 351.0" stroke="#898781" stroke-width="1.5" fill="none" marker-end="url(#a898781)"/>
-<text x="817.0" y="345.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="400">no</text>
+<text x="817.0" y="345.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="400">not yet</text>
 <rect x="850.0" y="339.0" width="86.0" height="24.0" rx="12" fill="#fcfcfb" stroke="#d9d8d3" stroke-width="1.25"/>
 <text x="893.0" y="355.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="400">done</text>
 <rect x="496.0" y="386.0" width="290.0" height="42.0" rx="4" fill="#cde2fb" stroke="none" stroke-width="1.25"/>
 <text x="508.0" y="404.0" font-size="13" fill="#0b0b0b" text-anchor="start" font-weight="600">Apply the layer</text>
 <text x="508.0" y="420.0" font-size="11.5" fill="#52514e" text-anchor="start" font-weight="400">copy it out of the buffer, commit the maps</text>
 <rect x="496.0" y="442.0" width="290.0" height="42.0" rx="4" fill="#fbdccd" stroke="none" stroke-width="1.25"/>
-<text x="508.0" y="460.0" font-size="13" fill="#0b0b0b" text-anchor="start" font-weight="600">Submit the vote and the next layer&#x27;s job</text>
+<text x="508.0" y="460.0" font-size="13" fill="#0b0b0b" text-anchor="start" font-weight="600">Submit the vote and the next job, if any</text>
 <text x="508.0" y="476.0" font-size="11.5" fill="#52514e" text-anchor="start" font-weight="400">a failed apply is passed along as an error</text>
 <text x="24.0" y="572.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="400">Orange: where the two differ. “raise” happens on every rank; “done” means the step continues without applying a layer.</text></svg>
