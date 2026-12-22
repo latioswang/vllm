@@ -68,7 +68,7 @@
 <text x="508.0" y="252.0" font-size="11.5" fill="#52514e" text-anchor="start" font-weight="400">failed? done?</text>
 <rect x="496.0" y="274.0" width="290.0" height="42.0" rx="4" fill="#cde2fb" stroke="none" stroke-width="1.25"/>
 <text x="508.0" y="292.0" font-size="13" fill="#0b0b0b" text-anchor="start" font-weight="600">All-reduce (failed, busy)</text>
-<text x="508.0" y="308.0" font-size="11.5" fill="#52514e" text-anchor="start" font-weight="400">once, twice if a job failed</text>
+<text x="508.0" y="308.0" font-size="11.5" fill="#52514e" text-anchor="start" font-weight="400">once</text>
 <path d="M786.0 295.0L848.0 295.0" stroke="#898781" stroke-width="1.5" fill="none" marker-end="url(#a898781)"/>
 <text x="817.0" y="289.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="400">failed</text>
 <rect x="850.0" y="283.0" width="86.0" height="24.0" rx="12" fill="#fcfcfb" stroke="#eb6834" stroke-width="1.25"/>
